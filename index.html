@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#14070F" />
+<title>For Rumesha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ground: #14070F; --ground-2: #220C1C; --ink: #F8EEF0; --dim: #B79AA6;
+  --rose: #F28AAE; --rose-deep: #E0457B; --gold: #F0CE92; --leaf: #6FBF8E;
+  --serif: 'Cormorant Garamond', Georgia, serif; --script: 'Great Vibes', cursive; --sans: 'Manrope', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body {
+  margin: 0; color: var(--ink); font: 300 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(70rem 45rem at 85% -10%, rgba(224, 69, 123, .16), transparent 60%),
+    radial-gradient(55rem 40rem at -15% 55%, rgba(122, 48, 140, .14), transparent 60%),
+    radial-gradient(45rem 35rem at 90% 100%, rgba(240, 206, 146, .07), transparent 60%),
+    var(--ground);
+  background-attachment: fixed;
+}
+body.locked { overflow: hidden; height: 100%; }
+.wrap { max-width: 34rem; margin: 0 auto; padding: 0 max(24px, env(safe-area-inset-left)); }
+
+/* reveal on scroll */
+[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 1.4s cubic-bezier(.16,1,.3,1), transform 1.4s cubic-bezier(.16,1,.3,1); }
+[data-reveal].in { opacity: 1; transform: none; }
+[data-reveal][data-d="1"] { transition-delay: .25s; } [data-reveal][data-d="2"] { transition-delay: .5s; } [data-reveal][data-d="3"] { transition-delay: .8s; }
+
+.kicker { font: 500 11px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin: 0 0 22px; }
+h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.9rem, 13vw, 4.4rem); line-height: 1.02; }
+h1 em, h2 em { font-family: var(--script); font-style: normal; color: var(--rose); font-size: 1.18em; }
+h2 { font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.1; }
+p.lede { color: var(--dim); font-size: 17px; margin: 22px 0 0; max-width: 26rem; }
+
+/* 1. hero */
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 12vh 0 10vh; }
+.scroll-cue { margin-top: 13vh; font: 500 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
+.scroll-cue i { display: block; width: 1px; height: 54px; margin-top: 16px; background: linear-gradient(var(--rose), transparent); animation: drip 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* 2. how it was made */
+.made { min-height: 90svh; display: flex; flex-direction: column; justify-content: center; padding: 8vh 0; }
+.made p { font: italic 400 clamp(1.5rem, 6.4vw, 2rem)/1.35 var(--serif); margin: 0 0 1.1em; color: var(--ink); }
+.made p.small { font: 300 16px/1.6 var(--sans); color: var(--dim); font-style: normal; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 10px; padding-top: 22px; border-top: 1px solid #ffffff18;
+  font: 500 11px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+.stats b { color: var(--gold); font-weight: 600; }
+.lang-drift { margin-top: 30px; height: 26px; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.lang-drift div { position: absolute; white-space: nowrap; font: italic 400 18px var(--serif); color: var(--rose); opacity: .75; animation: drift 120s linear infinite; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+/* 3. the seed */
+.seed-sec { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8vh 0 6vh; position: relative; }
+.seed-sec h2 { margin-bottom: 40px; }
+.seed-glow { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle at 50% 50%, rgba(240, 206, 146, .22), rgba(20, 7, 15, 0) 45%); }
+.seed {
+  position: relative; width: 168px; height: 168px; border: 0; padding: 0; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.seed svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.seed .track { fill: none; stroke: #ffffff1c; stroke-width: 2; }
+.seed .prog { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 471; stroke-dashoffset: 471; filter: drop-shadow(0 0 6px rgba(240,206,146,.7)); }
+.seed .egg {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 84px; margin: -42px 0 0 -32px;
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  background: radial-gradient(circle at 36% 28%, #FFE3EC 0 8%, #F7A3C1 30%, #E0457B 78%, #A82458 100%);
+  box-shadow: 0 0 40px rgba(242, 138, 174, .45), inset -6px -10px 18px rgba(120, 10, 50, .35);
+  transition: transform .3s cubic-bezier(.16,1,.3,1);
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe { 50% { transform: scale(1.04); box-shadow: 0 0 60px rgba(242, 138, 174, .6), inset -6px -10px 18px rgba(120, 10, 50, .35); } }
+.seed.holding .egg { animation: shake .12s linear infinite; }
+@keyframes shake { 0% { transform: translate(0, 0) scale(1.08); } 25% { transform: translate(.6px, -.4px) scale(1.08); } 50% { transform: translate(-.5px, .5px) scale(1.08); } 75% { transform: translate(.4px, .6px) scale(1.08); } }
+.hint { min-height: 3.2em; margin: 30px 0 0; color: var(--dim); font-size: 15px; max-width: 18rem; }
+.sign { margin-top: 7vh; font: italic 400 20px var(--serif); color: var(--dim); }
+
+/* transition + flower stage */
+.veil { position: fixed; inset: 0; z-index: 20; background: #0B0409; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity 1.1s ease; }
+.veil.on { opacity: 1; pointer-events: auto; }
+.veil p { font: italic 400 clamp(2.2rem, 10vw, 3rem) var(--serif); color: var(--gold); opacity: 0; transition: opacity 1s ease .5s; }
+.veil.on p { opacity: 1; }
+.stage { position: fixed; inset: 0; z-index: 10; display: none;
+  background: radial-gradient(38rem 32rem at 50% 30%, rgba(224, 69, 123, .2), transparent 65%),
+              radial-gradient(30rem 30rem at 80% 90%, rgba(122, 48, 140, .22), transparent 60%), #14070F; }
+.stage.on { display: block; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bar { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px; display: flex; justify-content: space-between; z-index: 2; }
+.bar button { border: 1px solid #ffffff30; background: #ffffff0d; color: var(--ink); border-radius: 999px; padding: 9px 15px; font: 500 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.ending { position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); text-align: center; padding: 0 28px; z-index: 2; pointer-events: none;
+  opacity: 0; transform: translateY(14px); transition: opacity 1.8s ease, transform 1.8s cubic-bezier(.16,1,.3,1); }
+.ending.on { opacity: 1; transform: none; pointer-events: auto; }
+.ending p { margin: 0 auto; max-width: 22rem; color: var(--dim); font-size: 14px; }
+.ending .big { margin: 8px 0 4px; font: italic 400 clamp(2.4rem, 11vw, 3.2rem)/1.05 var(--serif); color: var(--ink); max-width: none; }
+.ending .from { font: 400 30px/1 var(--script); color: var(--rose); margin: 4px 0 16px; }
+.ending button { border: 1px solid #ffffff38; background: none; color: var(--ink); border-radius: 999px; padding: 10px 20px; font: 500 11px var(--sans); letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { transition: none; opacity: 1; transform: none; } .scroll-cue i, .lang-drift div, .seed .egg { animation: none; } }
+</style>
+</head>
+<body>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker" data-reveal>For Rumesha</p>
+    <h1 data-reveal data-d="1">Some things are easier to <em>grow</em> than to say.</h1>
+    <p class="lede" data-reveal data-d="2" id="ledeText"></p>
+    <div class="scroll-cue" data-reveal data-d="3">Scroll down<i></i></div>
+  </section>
+
+  <section class="made wrap">
+    <p data-reveal id="madeA"></p>
+    <p data-reveal data-d="1" id="madeB"></p>
+    <p class="small" data-reveal data-d="2">Then I folded every one of them into a single seed, and left it here for you.</p>
+    <div class="stats" data-reveal data-d="3"><span><b id="nLang"></b> languages</span><span><b>1</b> sentence</span><span>for <b>one</b> person</span></div>
+    <div class="lang-drift" data-reveal data-d="3"><div id="drift"></div></div>
+  </section>
+
+  <section class="seed-sec wrap" id="seedSec">
+    <h2 data-reveal>Hold this seed.</h2>
+    <button class="seed" id="seed" aria-label="Press and hold the seed" data-reveal data-d="1">
+      <svg viewBox="0 0 168 168" aria-hidden="true"><circle class="track" cx="84" cy="84" r="75" /><circle class="prog" id="prog" cx="84" cy="84" r="75" /></svg>
+      <span class="egg"></span>
+    </button>
+    <p class="hint" id="hint" data-reveal data-d="2">Press and hold. Don’t let go until something happens.</p>
+    <p class="sign" data-reveal data-d="3" id="signA"></p>
+  </section>
+</main>
+<div class="seed-glow" id="glow"></div>
+
+<div class="veil" id="veil"><p id="veilText"></p></div>
+
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="bar"><button id="back">← Back</button><button id="snd">Sound on</button></div>
+  <div class="ending" id="ending">
+    <p id="endA"></p>
+    <p class="big" id="endBig"></p>
+    <p class="from" id="endFrom"></p>
+    <button id="again">Watch again</button>
+  </div>
+</div>
+
+<script>
+// ------------------------------------------------------------------
+// Everything personal is here.
+// ------------------------------------------------------------------
+const CONFIG = {
+  her: 'Rumesha',
+  him: 'Hanif',
+  lede: 'I’ve never been good at saying it out loud. So I built it instead, one small piece at a time.',
+  madeA: 'I took the one sentence I mean most,',
+  madeB: 'and learned how the whole world says it.',
+  sign: 'Yours, always',
+  veil: 'This is for you',
+  endA: 'There are {n} languages in this flower. But the one I mean most is ours.',
+  endBig: 'I love you, Rumesha.',
+  holdMs: 3200,
+  // the flower's heart is written in her name
+  centre: ['Rumesha'],
+  // "I love you", as said by a man to a woman where the language makes a difference
+  words: [
+    ['English', 'I love you'], ['Hindi', 'मैं तुमसे प्यार करता हूँ'], ['Urdu', 'میں تم سے محبت کرتا ہوں'], ['Marathi', 'माझं तुझ्यावर प्रेम आहे'],
+    ['Gujarati', 'હું તને પ્રેમ કરું છું'], ['Bengali', 'আমি তোমাকে ভালোবাসি'], ['Tamil', 'நான் உன்னை காதலிக்கிறேன்'], ['Telugu', 'నేను నిన్ను ప్రేమిస్తున్నాను'],
+    ['Kannada', 'ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ'], ['Malayalam', 'ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'], ['Punjabi', 'ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'], ['Odia', 'ମୁଁ ତୁମକୁ ଭଲ ପାଏ'],
+    ['Assamese', 'মই তোমাক ভাল পাওঁ'], ['Nepali', 'म तिमीलाई माया गर्छु'], ['Sinhala', 'මම ඔයාට ආදරෙයි'], ['Arabic', 'أحبك'],
+    ['Persian', 'دوستت دارم'], ['Pashto', 'زه تا سره مینه لرم'], ['Turkish', 'Seni seviyorum'], ['Azerbaijani', 'Səni sevirəm'],
+    ['French', 'Je t’aime'], ['Spanish', 'Te amo'], ['Portuguese', 'Eu te amo'], ['Italian', 'Ti amo'],
+    ['German', 'Ich liebe dich'], ['Dutch', 'Ik hou van jou'], ['Swedish', 'Jag älskar dig'], ['Norwegian', 'Jeg elsker deg'],
+    ['Danish', 'Jeg elsker dig'], ['Finnish', 'Minä rakastan sinua'], ['Icelandic', 'Ég elska þig'], ['Polish', 'Kocham cię'],
+    ['Czech', 'Miluji tě'], ['Slovak', 'Ľúbim ťa'], ['Hungarian', 'Szeretlek'], ['Romanian', 'Te iubesc'],
+    ['Greek', 'Σ’ αγαπώ'], ['Russian', 'Я тебя люблю'], ['Ukrainian', 'Я тебе кохаю'], ['Bulgarian', 'Обичам те'],
+    ['Serbian', 'Волим те'], ['Croatian', 'Volim te'], ['Albanian', 'Të dua'], ['Armenian', 'Ես քեզ սիրում եմ'],
+    ['Georgian', 'მიყვარხარ'], ['Estonian', 'Ma armastan sind'], ['Latvian', 'Es tevi mīlu'], ['Lithuanian', 'Aš tave myliu'],
+    ['Japanese', '愛してる'], ['Korean', '사랑해'], ['Chinese', '我爱你'], ['Vietnamese', 'Anh yêu em'],
+    ['Thai', 'ผมรักคุณ'], ['Khmer', 'ខ្ញុំស្រលាញ់អ្នក'], ['Lao', 'ຂ້ອຍຮັກເຈົ້າ'], ['Burmese', 'ချစ်တယ်'],
+    ['Indonesian', 'Aku cinta kamu'], ['Malay', 'Saya cintakan awak'], ['Tagalog', 'Mahal kita'], ['Mongolian', 'Би чамд хайртай'],
+    ['Kazakh', 'Мен сені жақсы көремін'], ['Uzbek', 'Men seni sevaman'], ['Hebrew', 'אני אוהב אותך'], ['Amharic', 'እወድሻለሁ'],
+    ['Swahili', 'Nakupenda'], ['Zulu', 'Ngiyakuthanda'], ['Afrikaans', 'Ek het jou lief'], ['Somali', 'Waan ku jeclahay'],
+    ['Hausa', 'Ina son ki'], ['Yoruba', 'Mo nífẹ̀ẹ́ rẹ'], ['Irish', 'Is breá liom thú'], ['Welsh', 'Rwy’n dy garu di'],
+    ['Basque', 'Maite zaitut'], ['Catalan', 'T’estimo'], ['Galician', 'Quérote'], ['Esperanto', 'Mi amas vin'],
+    ['Latin', 'Te amo'], ['Kurdish', 'Ez ji te hez dikim'],
+  ],
+}
+
+// ------------------------------------------------------------------
+const $ = (s) => document.querySelector(s)
+const N = CONFIG.words.length
+const fill = (t) => t.replace('{n}', N)
+$('#ledeText').textContent = CONFIG.lede
+$('#madeA').textContent = CONFIG.madeA
+$('#madeB').textContent = CONFIG.madeB
+$('#nLang').textContent = N
+$('#signA').textContent = CONFIG.sign
+$('#veilText').textContent = CONFIG.veil
+$('#endA').textContent = fill(CONFIG.endA)
+$('#endBig').textContent = CONFIG.endBig
+$('#endFrom').textContent = CONFIG.him
+const driftText = CONFIG.words.map((w) => w[1]).join('   ·   ')
+$('#drift').textContent = driftText + '   ·   ' + driftText
+
+// reveal on scroll
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.2 })
+document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
+
+// ------------------------------------------------------------------
+// sound: a soft pad and little chimes, made in the browser (no files)
+let ac = null, master = null, soundOn = true
+function audio() {
+  if (ac) return ac
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)()
+    master = ac.createGain(); master.gain.value = 0.0001; master.connect(ac.destination)
+  } catch (e) { ac = null }
+  return ac
+}
+function setSound(on) {
+  soundOn = on; $('#snd').textContent = on ? 'Sound off' : 'Sound on'
+  if (!ac) return
+  master.gain.cancelScheduledValues(ac.currentTime)
+  master.gain.setTargetAtTime(on ? 0.5 : 0.0001, ac.currentTime, 0.4)
+}
+function pad() {
+  if (!ac) return
+  const t = ac.currentTime
+  ;[261.63, 329.63, 392.0, 587.33, 130.81].forEach((f, i) => {
+    const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter()
+    o.type = i === 4 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = (i - 2) * 4
+    lp.type = 'lowpass'; lp.frequency.value = 900
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 3 + i * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t + 16)
+    o.connect(lp).connect(g).connect(master); o.start(t); o.stop(t + 16.5)
+  })
+}
+function chime(delay, f) {
+  if (!ac) return
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain()
+  o.type = 'sine'; o.frequency.value = f
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4)
+  o.connect(g).connect(master); o.start(t); o.stop(t + 2.5)
+}
+$('#snd').addEventListener('click', () => { audio(); setSound(!soundOn) })
+
+// ------------------------------------------------------------------
+// hold the seed
+const seed = $('#seed'), prog = $('#prog'), hint = $('#hint'), glow = $('#glow')
+let holding = false, p = 0, last = 0, raf = 0, done = false
+function tick(now) {
+  const dt = now - last; last = now
+  p += holding ? dt / CONFIG.holdMs : -dt / (CONFIG.holdMs * 0.5)
+  p = Math.max(0, Math.min(1, p))
+  prog.style.strokeDashoffset = 471 * (1 - p)
+  glow.style.opacity = p * 1.2
+  if (holding) hint.textContent = p < 0.25 ? 'Keep holding…' : p < 0.7 ? 'It’s waking up…' : 'Almost. Don’t let go.'
+  else if (p > 0 && !done) hint.textContent = 'Once more. A little longer.'
+  if (p >= 1 && !done) { done = true; holding = false; seed.classList.remove('holding'); navigator.vibrate && navigator.vibrate([30, 60, 90]); reveal(); return }
+  if (holding || p > 0) raf = requestAnimationFrame(tick)
+}
+function press(e) {
+  if (done) return
+  e.preventDefault()
+  audio(); if (ac && ac.state === 'suspended') ac.resume()
+  holding = true; seed.classList.add('holding')
+  navigator.vibrate && navigator.vibrate(15)
+  cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(tick)
+}
+function release() { if (!holding) return; holding = false; seed.classList.remove('holding') }
+seed.addEventListener('pointerdown', press)
+;['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture'].forEach((ev) => seed.addEventListener(ev, release))
+seed.addEventListener('contextmenu', (e) => e.preventDefault())
+seed.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { if (!holding) press(e) } })
+seed.addEventListener('keyup', release)
+
+function reveal() {
+  setSound(soundOn)
+  $('#veil').classList.add('on')
+  setTimeout(() => {
+    document.body.classList.add('locked')
+    $('#stage').classList.add('on')
+    resize()
+    $('#veil').classList.remove('on')
+    startFlower()
+  }, 2600)
+}
+$('#back').addEventListener('click', () => {
+  $('#stage').classList.remove('on'); document.body.classList.remove('locked')
+  cancelAnimationFrame(frame); $('#ending').classList.remove('on')
+  done = false; p = 0; prog.style.strokeDashoffset = 471; glow.style.opacity = 0
+  hint.textContent = 'Press and hold. Don’t let go until something happens.'
+  $('#seedSec').scrollIntoView()
+})
+$('#again').addEventListener('click', () => { $('#ending').classList.remove('on'); startFlower() })
+
+// ------------------------------------------------------------------
+// the flower: every mark is a word
+const cv = $('#cv'), cx = cv.getContext('2d')
+let W = 0, H = 0, DPR = 1, frame = 0, t0 = 0, parts = [], hearts = [], box = null, petalShapes = []
+// every word is drawn once into a little picture and reused, so thousands of them stay smooth on a phone
+const SPR = new Map()
+function sprite(word, col, px, it) {
+  const key = word + '|' + col + '|' + px + '|' + it
+  let sp = SPR.get(key); if (sp) return sp
+  const f = (it ? 'italic 600 ' : '500 ') + px + 'px "Cormorant Garamond", serif'
+  const m = document.createElement('canvas').getContext('2d'); m.font = f
+  const w = Math.ceil(m.measureText(word).width) + 2, h = Math.ceil(px * 1.5), sc = Math.min(DPR, 2)
+  const c = document.createElement('canvas'); c.width = Math.max(1, w * sc); c.height = h * sc
+  const g = c.getContext('2d'); g.scale(sc, sc); g.font = f; g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word, w / 2, h / 2)
+  sp = { c, w, h }; SPR.set(key, sp); return sp
+}
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2)
+  W = cv.clientWidth; H = cv.clientHeight
+  cv.width = W * DPR; cv.height = H * DPR
+  const s = Math.min((W * 0.9) / 400, (H * 0.6) / 620)
+  box = { s, x: (W - 400 * s) / 2, y: H * 0.1 }
+}
+addEventListener('resize', () => { if ($('#stage').classList.contains('on')) resize() })
+
+// draw the flower once on a small hidden canvas, then sample it into points
+function sampleShape(draw, step, kind) {
+  const c = document.createElement('canvas'); c.width = 400; c.height = 620
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; draw(g)
+  const d = g.getImageData(0, 0, 400, 620).data, out = []
+  for (let y = 0; y < 620; y += step) for (let x = 0; x < 400; x += step) {
+    const jx = x + (Math.random() - 0.5) * step, jy = y + (Math.random() - 0.5) * step
+    const i = ((Math.round(Math.min(619, Math.max(0, jy))) * 400) + Math.round(Math.min(399, Math.max(0, jx)))) * 4
+    if (d[i + 3] > 128) out.push({ x: jx, y: jy, kind, a: d[i] / 255 })
+  }
+  return out
+}
+const CX = 200, CY = 190
+function petals(g) {
+  // a full, round bloom: rings of petals, the outer ones wider and lower
+  for (let ring = 0; ring < 5; ring++) {
+    const n = 6 + ring * 2, R = 34 + ring * 26, len = 44 + ring * 18, wid = 26 + ring * 9
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + ring * 0.37
+      g.save(); g.translate(CX + Math.cos(a) * R * 0.55, CY + Math.sin(a) * R * 0.42); g.rotate(a + Math.PI / 2)
+      g.globalAlpha = 1; g.fillStyle = `rgb(${255 - ring * 30},255,255)`
+      g.beginPath(); g.ellipse(0, 0, wid, len, 0, 0, Math.PI * 2); g.fill(); g.restore()
+    }
+  }
+}
+function stem(g) { g.strokeStyle = '#fff'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(CX, 250); g.bezierCurveTo(CX - 14, 380, CX + 16, 470, CX - 4, 615); g.stroke() }
+function leaves(g) {
+  const leaf = (x, y, r, len) => { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * 0.5, -len * 0.32, len, 0); g.quadraticCurveTo(len * 0.5, len * 0.28, 0, 0); g.fill(); g.restore() }
+  leaf(CX - 6, 430, Math.PI + 0.42, 104); leaf(CX + 4, 380, -0.38, 96)
+}
+// petals are built one by one, so the words can follow each petal's curve.
+// A front view from slightly above: outer petals wide and low, inner ones forming a cup.
+const RINGS = [ // outer → inner: count, length, width, lift (how much the petal stands up), tint
+  { n: 7, L: 150, w: 64, lift: 0.15, tint: 0 },
+  { n: 7, L: 122, w: 54, lift: 0.35, tint: 1 },
+  { n: 6, L: 92, w: 44, lift: 0.6, tint: 2 },
+  { n: 5, L: 64, w: 34, lift: 0.85, tint: 3 },
+  { n: 4, L: 38, w: 22, lift: 1, tint: 4 },
+]
+let PETALS = []
+function petalPoints() {
+  const pts = []; PETALS = []
+  RINGS.forEach((rg, ri) => {
+    for (let k = 0; k < rg.n; k++) {
+      const a = (k / rg.n) * Math.PI * 2 + ri * 0.45 + (Math.random() - 0.5) * 0.12
+      const L = rg.L * (0.92 + Math.random() * 0.16), w = rg.w * (0.9 + Math.random() * 0.2)
+      const dirx = Math.cos(a), diry = Math.sin(a) * 0.5 - rg.lift * 0.55 // squashed by perspective; inner petals point up
+      const dl = Math.hypot(dirx, diry), ux = dirx / dl, uy = diry / dl, px = -uy, py = ux
+      const len = L * (0.55 + 0.45 * dl)
+      const rot = Math.atan2(uy, ux)
+      const front = Math.sin(a) > 0 ? 1 : 0
+      const at = (u, v) => {
+        const prof = Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.92 + 0.04)), 0.7) * (1 - 0.25 * u)
+        return { x: CX + ux * len * u + px * w * prof * v, y: CY + uy * len * u + py * w * prof * v + rg.lift * 10 }
+      }
+      const put = (u, v, edge) => { const q = at(u, v); pts.push({ x: q.x, y: q.y, rot, ring: ri, edge, front, u }) }
+      const outline = []
+      for (let i = 0; i <= 14; i++) outline.push(at(i / 14, 1))
+      for (let i = 14; i >= 0; i--) outline.push(at(i / 14, -1))
+      PETALS.push({ ring: ri, front, outline, delay: Math.random() })
+      const step = 12.5, area = len * w * 1.1, count = Math.round(area / (step * step))
+      for (let i = 0; i < count; i++) put(Math.sqrt(Math.random()) * 0.98, Math.random() * 2 - 1, 0)
+      const per = Math.round((len * 2.3) / 9)
+      for (let i = 0; i < per; i++) { const u = 0.08 + (i / per) * 0.9; put(u, i % 2 ? 1 : -1, 1) }
+    }
+  })
+  // draw order: back rings first, back petals before front ones
+  pts.sort((p, q) => (p.ring - q.ring) || (p.front - q.front))
+  PETALS.sort((p, q) => (p.ring - q.ring) || (p.front - q.front))
+  return pts
+}
+let SHAPES = null
+function shapes() {
+  if (SHAPES) return SHAPES
+  const pet = petalPoints(), st = sampleShape(stem, 5, 'stem'), lf = sampleShape(leaves, 7, 'leaf')
+  SHAPES = { pet, st, lf }
+  return SHAPES
+}
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+const clamp01 = (x) => Math.max(0, Math.min(1, x))
+const PETAL = ['#FFD3E2', '#FFB3CB', '#FF8DB2', '#F86A9B', '#E0457B']
+
+function startFlower() {
+  const S = shapes()
+  const words = CONFIG.words.map((w) => w[1])
+  const pick = () => words[(Math.random() * words.length) | 0]
+  const short = words.filter((w) => [...w].length <= 12), pickShort = () => short[(Math.random() * short.length) | 0]
+  parts = []
+  const seedX = W / 2, seedY = H * 0.62
+  const toScreen = (q) => ({ x: box.x + q.x * box.s, y: box.y + q.y * box.s })
+  // petals: a bud first, then they open from the outside in
+  for (const q of S.pet) {
+    const bloom = toScreen(q)
+    const dx = q.x - CX, dy = q.y - CY
+    // closed bud: everything pulled into a tall teardrop just above the stem
+    const bud = toScreen({ x: CX + dx * 0.26, y: CY + 30 + dy * 0.42 - Math.abs(dx) * 0.08 })
+    const centre = q.ring === 4 && q.u < 0.55
+    const shade = Math.min(4, q.ring + (q.u > 0.75 ? -1 : 0) + (Math.random() < 0.3 ? 1 : 0))
+    parts.push({ kind: 'petal', bud, bloom, r: q.ring, edge: q.edge, word: centre ? CONFIG.centre[0] : pickShort(),
+      col: centre ? '#F0CE92' : q.edge ? '#FFE1EB' : PETAL[Math.max(0, shade)], size: centre ? 6.5 : q.edge ? 4.2 : 4.6 + Math.random() * 2.2,
+      rot: q.rot + (q.edge ? 0 : Math.PI / 2) + (Math.random() - 0.5) * 0.2, budRot: -Math.PI / 2 + (Math.random() - 0.5) * 0.4, delay: Math.random() })
+  }
+  const budOf = (q) => ({ x: CX + (q.x - CX) * 0.26, y: CY + 30 + (q.y - CY) * 0.42 - Math.abs(q.x - CX) * 0.08 })
+  petalShapes = PETALS.map((pl) => ({ ring: pl.ring, delay: pl.delay, bloom: pl.outline.map(toScreen), bud: pl.outline.map((q) => toScreen(budOf(q))) }))
+  for (const q of S.st) parts.push({ kind: 'stem', t: toScreen(q), yv: q.y, word: pick(), col: Math.random() < 0.5 ? '#5FAE7A' : '#86CFA0', size: 4 + Math.random() * 2, rot: Math.PI / 2 + (Math.random() - 0.5) * 0.3, delay: Math.random() })
+  for (const q of S.lf) parts.push({ kind: 'leaf', t: toScreen(q), word: pick(), col: Math.random() < 0.5 ? '#6FBF8E' : '#A3DDB6', size: 4 + Math.random() * 2.5, rot: (Math.random() - 0.5) * 0.9, delay: Math.random() })
+  for (const pt of parts) {
+    const a = Math.random() * Math.PI * 2, rr = 8 + Math.random() * 18
+    pt.x = seedX + Math.cos(a) * rr; pt.y = seedY + Math.sin(a) * rr * 0.5
+    pt.sx = pt.x; pt.sy = pt.y
+    pt.band = { a: Math.random() * Math.PI * 2, r: 30 + Math.random() * (W * 0.42), sp: (0.3 + Math.random() * 0.5) * (Math.random() < 0.5 ? -1 : 1) }
+    pt.alpha = 0
+  }
+  hearts = Array.from({ length: Math.round(W / 14) }, () => newHeart(true))
+  t0 = performance.now()
+  pad(); [0, 2.2, 4.4, 6.6, 8.4].forEach((d, i) => chime(d + 1.5, [784, 659, 880, 1047, 1175][i]))
+  cancelAnimationFrame(frame); frame = requestAnimationFrame(draw)
+}
+function newHeart(any) {
+  return { x: Math.random() * W, y: any ? Math.random() * H : -20, s: 4 + Math.random() * 7, v: 12 + Math.random() * 22, ph: Math.random() * 6, a: 0.25 + Math.random() * 0.5 }
+}
+function heart(x, y, s) {
+  cx.beginPath(); cx.moveTo(x, y + s * 0.3)
+  cx.bezierCurveTo(x, y, x - s * 0.5, y - s * 0.1, x - s * 0.5, y + s * 0.25)
+  cx.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.75, x, y + s)
+  cx.bezierCurveTo(x, y + s * 0.75, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.25)
+  cx.bezierCurveTo(x + s * 0.5, y - s * 0.1, x, y, x, y + s * 0.3); cx.fill()
+}
+
+// timeline (seconds): 0-2.4 the seed bursts into a ring of words · 2-5 the stem grows · 3.5-6 a bud gathers
+// 4.5-6.5 leaves · 6.5-10.5 the bloom opens · 11 the words at the bottom
+let ended = false
+const FREEZE = new URLSearchParams(location.search).get('t') // ?t=8 freezes the flower at 8 s (for checking)
+let lastNow = 0
+function draw(now) {
+  const t = FREEZE !== null ? +FREEZE : (now - t0) / 1000
+  const dt = Math.min(0.05, (now - (lastNow || now)) / 1000); lastNow = now
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0)
+  cx.clearRect(0, 0, W, H)
+
+  // hearts
+  cx.fillStyle = '#F7A3C1'
+  for (const h of hearts) {
+    h.y += h.v * dt; h.x += Math.sin(t * 0.8 + h.ph) * 0.3
+    if (h.y > H + 20) Object.assign(h, newHeart(false))
+    cx.globalAlpha = h.a * clamp01(t / 2); heart(h.x, h.y, h.s)
+  }
+
+  // soft petals under the words
+  const kbAll = ease(clamp01((t - 3.6) / 1.8))
+  if (kbAll > 0) {
+    const cxs = box.x + CX * box.s, cys = box.y + CY * box.s
+    for (const pl of petalShapes) {
+      const ko = ease(clamp01((t - 6.5 - pl.ring * 0.45 - pl.delay * 0.7) / 2.2))
+      const br = 1 + Math.sin(t * 0.9) * 0.012 * ko
+      cx.beginPath()
+      for (let i = 0; i < pl.bloom.length; i++) {
+        const ox = pl.bud[i].x + (pl.bloom[i].x - pl.bud[i].x) * ko, oy = pl.bud[i].y + (pl.bloom[i].y - pl.bud[i].y) * ko
+        const x = cxs + (ox - cxs) * br, y = cys + (oy - cys) * br
+        i ? cx.lineTo(x, y) : cx.moveTo(x, y)
+      }
+      cx.closePath()
+      cx.globalAlpha = kbAll * (0.16 + pl.ring * 0.05)
+      cx.fillStyle = PETAL[Math.min(4, pl.ring + 1)]; cx.fill()
+      cx.globalAlpha = kbAll * 0.5; cx.strokeStyle = '#FFD9E6'; cx.lineWidth = 0.8; cx.stroke()
+    }
+  }
+  for (const pt of parts) {
+    const b = pt.band
+    // the ring of words that spills out of the seed
+    const ringT = clamp01(t / 2.4)
+    const ang = b.a + t * b.sp * 0.6
+    const rx = W / 2 + Math.cos(ang) * b.r * ease(ringT), ry = H * 0.62 + Math.sin(ang) * b.r * 0.12 * ease(ringT)
+    let tx = rx, ty = ry, k = 0, rot = pt.rot
+    if (pt.kind === 'stem') {
+      const order = 1 - (pt.yv - 250) / 365  // bottom of the stem first
+      k = ease(clamp01((t - 2 - order * 2.4 - pt.delay * 0.4) / 1.2))
+      tx = pt.t.x; ty = pt.t.y
+    } else if (pt.kind === 'leaf') {
+      k = ease(clamp01((t - 4.5 - pt.delay * 0.9) / 1.4)); tx = pt.t.x; ty = pt.t.y
+    } else {
+      const kb = ease(clamp01((t - 3.4 - pt.delay * 1.1) / 1.5))
+      const ko = ease(clamp01((t - 6.5 - pt.r * 0.45 - pt.delay * 0.7) / 2.2)) // the outer petals open first
+      rot = pt.budRot + (pt.rot - pt.budRot) * ko
+      const breathe = 1 + Math.sin(t * 0.9) * 0.012 * ko
+      const ox = pt.bud.x + (pt.bloom.x - pt.bud.x) * ko, oy = pt.bud.y + (pt.bloom.y - pt.bud.y) * ko
+      const cxs = box.x + CX * box.s, cys = box.y + CY * box.s
+      tx = cxs + (ox - cxs) * breathe; ty = cys + (oy - cys) * breathe; k = kb
+    }
+    pt.x = rx + (tx - rx) * k + Math.sin(t * 1.3 + pt.delay * 20) * 0.6
+    pt.y = ry + (ty - ry) * k + Math.cos(t * 1.1 + pt.delay * 30) * 0.6
+    const a = clamp01(t / 0.8) * (0.55 + 0.45 * k)
+    cx.globalAlpha = a * (pt.edge ? 0.95 : 0.7)
+    const sp = pt.sp || (pt.sp = sprite(pt.word, pt.col, Math.round(pt.size * Math.max(0.8, box.s) * 2) / 2, pt.col === '#F0CE92'))
+    const r = rot * k, c = Math.cos(r) * DPR, sn = Math.sin(r) * DPR
+    cx.setTransform(c, sn, -sn, c, pt.x * DPR, pt.y * DPR)
+    cx.drawImage(sp.c, -sp.w / 2, -sp.h / 2, sp.w, sp.h)
+  }
+  cx.setTransform(DPR, 0, 0, DPR, 0, 0)
+  cx.globalAlpha = 1
+
+  if (t > 11 && !ended) { ended = true; $('#ending').classList.add('on') }
+  if (t < 0.1) ended = false
+  frame = requestAnimationFrame(draw)
+}
+// ?flower jumps straight to the flower (for checking)
+if (new URLSearchParams(location.search).has('flower')) { document.body.classList.add('locked'); $('#stage').classList.add('on'); resize(); startFlower() }
+</script>
+</body>
+</html>
